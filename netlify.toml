@@ -1,0 +1,13 @@
+# The Angular app lives in the torneio-one-piece/ subfolder.
+[build]
+  base = "torneio-one-piece"
+  # Install from the lockfile first so the Angular CLI (`ng`) is available
+  # even when the build runs without Netlify's automatic dependency install.
+  command = "npm ci --no-audit --no-fund && npm run build"
+  # Relative to the base directory. Angular's application builder writes the
+  # client-side bundle to dist/<project-name>/browser.
+  publish = "dist/torneio-one-piece/browser"
+
+[build.environment]
+  # Angular 21 requires Node ^20.19, ^22.12 or >=24.
+  NODE_VERSION = "22"
